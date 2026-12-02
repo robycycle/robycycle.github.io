@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İletişim Merkezi Etkinlik</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#F7F9FF;--card:#fff;--blue:#6085E8;--lav:#9674D9;--sun:#FFD36D;--mint:#7DD8BA;--coral:#FFA78C;--ink:#26354D;--ink2:#55637d;--green:#2f7d4c;--burg:#993F54;--bd:#3B5FC4;--line:#d5dcef;--hf:Nunito,"Trebuchet MS",system-ui,sans-serif;--bf:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);font-size:18px;line-height:1.45;padding-bottom:3rem}
+:focus-visible{outline:3px solid var(--bd);outline-offset:2px}
+h1,h2,h3{font-family:var(--hf);margin:0;text-wrap:balance}
+p{margin:.3rem 0}
+.wrap{max-width:60rem;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:.5rem 0;padding-top:max(.5rem,env(safe-area-inset-top))}
+.topin{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.brand{font:800 1.2rem var(--hf);margin-right:auto;color:var(--bd);cursor:pointer}
+.brand small{display:block;font:700 .7rem var(--bf);color:var(--ink2);letter-spacing:.05em}
+.stat{background:#fff;border:2px solid var(--bd);border-radius:99px;padding:.2rem .8rem;font:800 1rem var(--hf);display:flex;gap:.4rem;align-items:center}
+.stat.pts{background:var(--sun)}
+.stat.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.2)}}
+.btn{font:800 1rem var(--hf);padding:.55em 1.1em;border-radius:.8rem;border:2px solid var(--bd);background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--bd);cursor:pointer}
+.btn:hover{background:var(--sun)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bd)}
+.btn.pri{background:var(--bd);color:#fff}
+.btn.pri:hover{background:#2b4aa3}
+.btn.sm{font-size:.85rem;padding:.35em .8em;box-shadow:0 2px 0 var(--bd)}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.card{background:#fff;border:2px solid var(--line);border-radius:1rem;padding:1rem 1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.lead{font-size:1.15rem;color:var(--ink2);font-weight:700}
+.hero{background:linear-gradient(135deg,#dfe8ff,#efe6ff);border-radius:1.2rem;padding:1.5rem;margin:1rem 0;border:2px solid var(--line)}
+.hero h1{font-size:2rem}
+.lv{display:flex;gap:.9rem;align-items:center;text-align:left;width:100%;padding:.9rem 1rem;border-radius:1rem;border:2px solid var(--line);background:#fff;font-family:var(--bf);font-size:1rem;color:var(--ink);cursor:pointer}
+.lv:hover{border-color:var(--bd)}
+.lv .n{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font:800 1.3rem var(--hf);flex:none;background:var(--c,var(--sun))}
+.lv b{font:800 1.1rem var(--hf);display:block}
+.lv small{color:var(--ink2);font-weight:700}
+.lv .st{margin-left:auto;font:800 .95rem var(--hf);white-space:nowrap}
+.lv.done{border-color:var(--green)}
+.prog{height:.6rem;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--bd);transition:width .3s}
+.q{font:800 1.3rem/1.35 var(--hf)}
+.opts{display:grid;gap:.6rem;margin-top:.8rem}
+.opt{text-align:left;font:700 1.05rem var(--bf);padding:.8rem 1rem;border-radius:.9rem;border:2px solid var(--bd);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--bd)}
+.opt:hover:not([disabled]){background:var(--sun)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff;box-shadow:none}
+.opt.no{background:#f4d9df;border-color:var(--burg);color:var(--burg);box-shadow:none;text-decoration:line-through}
+.opt.out{opacity:.35;box-shadow:none;border-style:dashed}
+.opt[disabled]{cursor:default}
+.mkt{border:2px dashed var(--lav);background:#f6f1ff;border-radius:1rem;padding:.8rem 1rem}
+.mkt h3{font-size:1rem;margin-bottom:.4rem}
+.hbox{margin-top:.6rem;background:#fff;border-left:6px solid var(--lav);border-radius:.6rem;padding:.6rem .9rem;font-weight:700}
+.fb{margin-top:.8rem;border-radius:.9rem;padding:.8rem 1rem;font-weight:700}
+.fb.good{background:#e3f5e8;border:2px solid var(--green)}
+.fb.bad{background:#fbe9ed;border:2px solid var(--burg)}
+.fb.info{background:#e9f0ff;border:2px solid var(--bd)}
+.pool,.bk{min-height:3.2rem;border-radius:.9rem;padding:.5rem;display:flex;flex-wrap:wrap;gap:.45rem;align-content:flex-start}
+.pool{background:#eef2fc;border:2px dashed var(--line)}
+.bk{border:3px solid var(--c);background:#fff;flex:1;min-width:12rem;cursor:pointer}
+.bk h3{width:100%;font-size:1rem;color:var(--c)}
+.bks{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem}
+.chip{font:800 .95rem var(--hf);padding:.4em .9em;border-radius:.7rem;border:2px solid var(--bd);background:#fff;cursor:pointer;color:var(--ink)}
+.chip.sel{background:var(--sun);transform:translateY(-2px)}
+.chip.bad{border-color:var(--burg);background:#fbe9ed}
+.chip.good{border-color:var(--green);background:#e3f5e8}
+.phone{border:3px solid var(--bd);border-radius:1.6rem;background:#fff;overflow:hidden;display:flex;flex-direction:column;max-width:24rem;width:100%;margin:.5rem auto}
+.ph-h{background:#0f7a72;color:#fff;padding:.7rem 1rem;display:flex;flex-direction:column;font-weight:800}
+.ph-h span{font-size:.8rem;opacity:.9;font-weight:700}
+.ph-b{background:#eef6ee;min-height:12rem;max-height:17rem;overflow:auto;padding:.7rem;display:flex;flex-direction:column;gap:.4rem}
+.bub{max-width:80%;padding:.4rem .7rem;border-radius:.8rem;font-weight:700;background:#fff;align-self:flex-start;border:1px solid var(--line)}
+.bub.me{align-self:flex-end;background:#d9f2dc}
+.bub small{display:block;text-align:right;font-size:.75rem;color:var(--ink2)}
+.blue{color:#1b8cf0;font-weight:800}
+.ph-f{padding:.5rem;display:flex;flex-direction:column;gap:.35rem;border-top:2px solid var(--line)}
+.mail{border:3px solid var(--bd);border-radius:1rem;background:#fff;overflow:hidden}
+.mh{padding:.5rem .9rem;border-bottom:1px solid var(--line);font-weight:800}
+.ef{display:flex;gap:.7rem;align-items:center;padding:.35rem .9rem;border-bottom:1px solid var(--line)}
+.ef .fl{font:800 .8rem var(--bf);text-transform:uppercase;min-width:3.6rem;color:var(--ink2)}
+.ef input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:600 1rem var(--bf);padding:.3rem 0}
+.eb{border:0;background:transparent;color:var(--ink);font:600 1rem/1.5 var(--bf);padding:.7rem .9rem;resize:vertical;min-height:8rem;width:100%}
+.ef input:focus,.eb:focus{outline:2px solid var(--bd);outline-offset:2px}
+.chk{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-direction:column;gap:.3rem}
+.chk li{padding-left:1.7rem;position:relative;font-weight:700;color:var(--ink2)}
+.chk li::before{content:"○";position:absolute;left:0}
+.chk li.ok{color:var(--green)} .chk li.ok::before{content:"✓"}
+.meter{height:.8rem;background:var(--line);border-radius:99px;overflow:hidden;margin:.4rem 0}
+.meter i{display:block;height:100%;transition:width .2s,background .2s}
+.pwin{width:100%;font:700 1.1rem var(--bf);padding:.6rem .9rem;border-radius:.8rem;border:2px solid var(--bd)}
+.karne{border:4px solid var(--bd);border-radius:1.4rem;background:#fff;padding:1.4rem;position:relative;overflow:hidden}
+.karne::before{content:"";position:absolute;inset:0 0 auto;height:.9rem;background:linear-gradient(90deg,var(--blue),var(--lav),var(--mint),var(--sun),var(--coral))}
+.karne h2{font-size:1.8rem;margin-top:.5rem}
+.big{font:800 3rem/1 var(--hf);color:var(--bd)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td,.tbl th{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+.code{font:700 1rem ui-monospace,Consolas,monospace;background:#eef2fc;border-radius:.6rem;padding:.6rem .8rem;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6em 1.2em;border-radius:99px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.crumb{font:800 .8rem var(--bf);text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:1rem 0 .3rem}
+input.name{font:700 1.2rem var(--bf);padding:.6rem .9rem;border-radius:.8rem;border:2px solid var(--bd);width:min(20rem,100%)}
+
+body{background:linear-gradient(180deg,#eaf0ff 0%,#f7f9ff 40%,#f3ecff 100%) fixed}
+.bgfx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bgfx span{position:absolute;bottom:-3rem;font-size:2rem;opacity:.35;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+main,.toast{position:relative;z-index:1}
+header.top{z-index:20}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 .6rem rgba(96,133,232,.18)}}
+@keyframes flame{50%{transform:scale(1.25) rotate(-6deg)}}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,-10px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+@keyframes star{0%{transform:scale(0) rotate(-90deg);opacity:0}70%{transform:scale(1.4) rotate(10deg)}100%{transform:scale(1);opacity:1}}
+@keyframes mas{0%{transform:translateY(40px) scale(.7);opacity:0}15%,85%{transform:none;opacity:1}100%{transform:translateY(30px);opacity:0}}
+#task>.card,.hero,.karne{animation:slidein .35s both}
+.opts .opt{animation:pop .4s both;animation-delay:calc(var(--i,0)*80ms);display:flex;gap:.8rem;align-items:center;border-width:3px;border-color:var(--oc);box-shadow:0 4px 0 var(--oc);transition:transform .12s}
+.opts .opt::before{content:attr(data-l);flex:none;width:2.1rem;height:2.1rem;border-radius:.6rem;background:var(--oc);color:#fff;display:grid;place-items:center;font:800 1.1rem var(--hf)}
+.opts .opt:hover:not([disabled]){transform:translateY(-3px) scale(1.01);background:#fff}
+.opts .opt:active:not([disabled]){transform:translateY(1px)}
+.opts .opt.ok{animation:pulse .6s 2;background:var(--green);color:#fff}
+.opts .opt.ok::before{background:#fff;color:var(--green);content:"✓"}
+.opts .opt.no{animation:shake .45s;background:#fbe3e8;color:var(--burg)}
+.opts .opt.no::before{background:var(--burg);content:"✗"}
+.stat.hot{background:#ffe1a8}
+.stat.hot .fl{display:inline-block;animation:flame .7s infinite}
+.fly{position:fixed;z-index:80;font:800 1.7rem var(--hf);pointer-events:none;animation:fly 1.1s forwards;text-shadow:0 2px 0 #fff,0 0 8px #fff}
+#fxc{position:fixed;inset:0;pointer-events:none;z-index:70}
+#mas{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));z-index:65;display:none;align-items:flex-end;gap:.5rem;pointer-events:none}
+#mas.on{display:flex;animation:mas 2.2s forwards}
+#mas .av{font-size:3.2rem;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+#mas .av img{display:block;height:6rem;width:auto;max-width:7rem;object-fit:contain}
+#mas .bb{background:#fff;border:3px solid var(--bd);border-radius:1rem 1rem 1rem .2rem;padding:.4rem .8rem;font:800 1rem var(--hf);max-width:15rem}
+.rk{position:absolute;top:-.95rem;font-size:1.5rem;transition:left .4s;transform:translateX(-50%)}
+.rk img{display:block;height:2.4rem;width:auto}
+.prog.rkw{position:relative;overflow:visible;margin-top:.9rem}
+.map{display:flex;flex-direction:column;gap:1rem;position:relative}
+.map .lv{max-width:34rem;position:relative;animation:pop .45s both;animation-delay:calc(var(--i)*90ms)}
+.map .lv:nth-child(even){margin-left:auto}
+.map .lv:not(:last-child)::after{content:"";position:absolute;left:2.3rem;top:100%;height:1rem;border-left:4px dotted var(--bd);opacity:.5}
+.map .lv:nth-child(even):not(:last-child)::after{left:auto;right:2.3rem}
+.map .lv.now{border-color:var(--bd);border-width:3px}
+.map .lv.now .n{animation:pulse 1.4s infinite}
+.map .lv .n{width:3.1rem;height:3.1rem;font-size:1.6rem;border:3px solid var(--bd)}
+.stars span{display:inline-block;animation:star .5s both}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem}
+.shop .btn{display:flex;flex-direction:column;align-items:center;gap:.1rem;text-align:center;line-height:1.15}
+.shop .btn b{color:var(--bd);font-size:.95rem}
+.chip.good{animation:pop .4s}
+.chip.bad{animation:shake .45s}
+.bk{transition:background .15s,transform .15s}
+.bk:hover{background:#f6f9ff;transform:translateY(-2px)}
+
+.crumbrow{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:1rem 0 .3rem}.crumbrow .crumb{margin:0}
+.btn.exit{border-color:var(--burg);color:var(--burg);box-shadow:0 2px 0 var(--burg)}.btn.exit:hover{background:#fbe9ed}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(38,53,77,.55);display:grid;place-items:center;padding:1rem;animation:fade .2s}
+.mbox{background:#fff;border:3px solid var(--bd);border-radius:1.2rem;max-width:28rem;width:100%;padding:1.2rem 1.3rem;box-shadow:0 8px 0 rgba(59,95,196,.35);animation:pop .3s both}
+.mbox h2{font-size:1.35rem;margin-bottom:.4rem}.mbox .row{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
+.btn.warn{background:var(--burg);border-color:var(--burg);box-shadow:0 3px 0 #6e2c3c}.btn.warn:hover{background:#7d3045}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-top:.8rem}.mcol{display:flex;flex-direction:column;gap:.55rem}
+.mi{font:700 1rem var(--bf);text-align:left;padding:.7rem .9rem;border-radius:.9rem;border:3px solid var(--bd);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--bd);transition:transform .12s}.mi.in{animation:pop .4s both}
+.mi:hover{transform:translateY(-2px)}.mi.sel{background:var(--sun);transform:translateY(-3px) scale(1.02)}
+.mi.good{background:#e3f5e8;border-color:var(--green);box-shadow:none;cursor:default}.mi.good::after{content:" ✓";font-weight:800;color:var(--green)}
+.mi.bad{animation:shake .45s;border-color:var(--burg);background:#fbe9ed}
+.tfq{font-size:1.35rem!important;margin:.6rem 0 1rem}.tfb{display:flex;gap:.8rem;flex-wrap:wrap}.tfb .btn{flex:1;min-width:9rem;font-size:1.25rem;padding:.8em}
+.tfy{border-color:var(--green);box-shadow:0 3px 0 var(--green)}.tfn{border-color:var(--burg);box-shadow:0 3px 0 var(--burg)}
+.tfb .btn.gone{opacity:.35;text-decoration:line-through}
+.story{border-top:8px solid var(--lav)}.scn{display:flex;gap:1rem;align-items:flex-start}.sav{font-size:2.6rem;animation:pulse 2s infinite}.scl{font:800 .8rem var(--bf);text-transform:uppercase;letter-spacing:.08em;color:var(--lav)}
+.opts .opt.mid{background:#fff6d6;color:#72551c}.opts .opt.mid::before{background:#e5b800;content:"~"}
+.endnote{margin:.8rem auto;max-width:36rem;background:#fff;border:3px solid var(--lav);border-radius:1rem;padding:.8rem 1rem;text-align:left;font-weight:700}
+@media (max-width:560px){.mt{grid-template-columns:1fr}.topin .btn.sm{font-size:.75rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bgfx" id="bgfx" aria-hidden="true"></div><canvas id="fxc" aria-hidden="true"></canvas><div id="mas" aria-hidden="true"><span class="av"></span><span class="bb"></span></div>
+<header class="top"><div class="wrap topin">
+<div class="brand" id="brand" tabindex="0" role="button">İletişim Merkezi<small>6. SINIF BTY · ÖĞRENCİ ETKİNLİĞİ</small></div>
+<div class="stat pts" id="s-pts" title="Sinyal Puanı">⚡ <span id="v-pts">20</span></div>
+<div class="stat" id="s-str" title="Arka arkaya ilk denemede doğru"><span class="fl">🔥</span> <span id="v-str">0</span></div>
+<div class="stat" title="Kullandığın ipucu">💡 <span id="v-hint">0</span></div>
+<button class="btn sm" id="b-snd" type="button" aria-pressed="true">🔊</button>
+<button class="btn sm" id="b-new" type="button" title="Yeni kullanıcı için her şeyi sıfırla">👤 Yeni kullanıcı</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var KEY="im-etkinlik-v1";
+var HC={konu:5,ele:8,cumle:10,gec:15};
+
+/* ---------- ses ---------- */
+var AC=null,SOUND=true;
+function tone(f,d,t,g,type){if(!SOUND)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();var o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+(t||0);o.type=type||"sine";o.frequency.value=f;v.gain.setValueAtTime(.0001,s);v.gain.exponentialRampToValueAtTime(g||.12,s+.02);v.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+var SFX={ok:function(){tone(660,.12,0);tone(880,.18,.1)},no:function(){tone(180,.25,0,.1,"sawtooth")},buy:function(){tone(520,.08,0);tone(390,.12,.08)},streak:function(){[784,988,1175,1568].forEach(function(f,i){tone(f,.15,i*.08,.1,"triangle")})},lvl:function(){[523,659,784,1046].forEach(function(f,i){tone(f,.2,i*.12)})}};
+
+
+/* ---------- canlı efektler ---------- */
+var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){var b=$("#bgfx"),em=["💬","✉️","📱","📡","📧","🔔","⭐","📞","💡"];for(var i=0;i<12;i++){var s=document.createElement("span");s.textContent=em[i%em.length];s.style.left=(i*8.3+Math.random()*4)+"%";s.style.animationDuration=(14+Math.random()*14)+"s";s.style.animationDelay=(-Math.random()*20)+"s";s.style.fontSize=(1.4+Math.random()*1.6)+"rem";b.appendChild(s)}})();
+var PART=[],RAF=0;
+function confetti(n,x,y,spread){
+  if(RM)return;var c=$("#fxc");if(c.width!==innerWidth){c.width=innerWidth;c.height=innerHeight}var cols=["#6085E8","#9674D9","#7DD8BA","#FFD36D","#FFA78C","#e85d8a"];
+  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(spread||7)*(.4+Math.random());PART.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*5,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,l:90+Math.random()*40})}
+  if(!RAF)RAF=requestAnimationFrame(loop);
+}
+function rain(){if(RM)return;for(var k=0;k<5;k++)setTimeout(function(){confetti(45,Math.random()*innerWidth,-10,4)},k*220)}
+function loop(){var c=$("#fxc"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+  PART=PART.filter(function(p){p.l--;p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.globalAlpha=Math.min(1,p.l/30);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore();return p.l>0&&p.y<c.height+20});
+  if(PART.length)RAF=requestAnimationFrame(loop);else{RAF=0;g.clearRect(0,0,c.width,c.height)}}
+function floater(txt,color,el){
+  var r=(el||$("#s-pts")).getBoundingClientRect();var f=document.createElement("div");f.className="fly";f.textContent=txt;f.style.color=color||"#2f7d4c";f.style.left=(r.left+r.width/2)+"px";f.style.top=(r.bottom+4)+"px";document.body.appendChild(f);setTimeout(function(){f.remove()},1200)}
+var CHEER=["Harika! 🎉","Süper gidiyorsun!","Tam isabet!","Bravo!","İşte bu!","Çok iyi!"],TRY=["Olsun, tekrar dene!","Az kaldı!","Bir daha bak!","Pes etmek yok!"];
+var CHR=[["tuana","👧","Tuana"],["nurbanu","🧕","Nurbanu"]];
+function say(m){var e=$("#mas"),av=$(".av",e),c=pick1(CHR);av.textContent="";var im=new Image();im.alt=c[2];im.src="./assets/images/characters/"+c[0]+"_frame.png";im.onerror=function(){av.textContent=c[1]};av.appendChild(im);$(".bb",e).textContent=m;e.classList.remove("on");void e.offsetWidth;e.classList.add("on")}
+function pick1(a){return a[Math.floor(Math.random()*a.length)]}
+var shown=20;
+function countTo(v){if(RM){$("#v-pts").textContent=v;shown=v;return}var from=shown,t0=performance.now();shown=v;(function f(t){var k=Math.min(1,(t-t0)/500);$("#v-pts").textContent=Math.round(from+(v-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* ---------- durum ---------- */
+function fresh(){return {name:"",pts:20,earned:0,spent:0,streak:0,hints:0,done:{},lvPts:{},log:[],perf:null,page:"home",lv:-1,step:0}}
+var S=fresh();
+function load(){try{var v=localStorage.getItem(KEY);if(v){var o=JSON.parse(v);S=Object.assign(fresh(),o)}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var TS={};
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},1800)}
+function stats(){countTo(S.pts);$("#v-str").textContent=S.streak;$("#v-hint").textContent=S.hints;$("#s-str").classList.toggle("hot",S.streak>=2)}
+function bump(){var e=$("#s-pts");e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}
+function gain(n,lv){if(n<=0)return;floater("+"+n,"#2f7d4c");S.pts+=n;S.earned+=n;S.lvPts[lv]=(S.lvPts[lv]||0)+n;stats();bump();save()}
+function spend(n){floater("−"+n,"#993F54");S.pts-=n;S.spent+=n;stats();save()}
+
+/* ---------- veri ---------- */
+function MC(q,o,a,w,k,c,p){return {t:"mc",q:q,o:o,a:a,w:w,k:k,c:c,p:p}}
+var LV=[
+{id:0,ad:"Mesajın Yolculuğu",ic:"💬",c:"var(--sun)",ac:"Tuana ve Nurbanu’nun mesajında iletişimin bileşenlerini bul.",tasks:[
+ MC("Tuana şunu yazdı: “Nurbanu, sergi için proje malzemelerini hazırladın mı?” Bu cümle iletişimin hangi bileşenidir?",["Kaynak","Mesaj","Kanal","Alıcı"],1,"Mesaj, aktarılmak istenen bilgidir. Tuana’nın sorusu mesajdır.","Mesaj (ileti): aktarılmak istenen duygu, düşünce, bilgi ya da haber.","Söylenen ya da yazılan şeyin kendisi hangi bileşendir?",5),
+ MC("Tuana mesajı internet üzerinden bir mesajlaşma uygulamasıyla gönderdi. Bu uygulama hangi bileşendir?",["Kanal","Kaynak","Geri bildirim","Gürültü"],0,"Kanal, mesajın alıcıya ulaşmasını sağlayan araç ya da ortamdır.","Kanal: mesajı taşıyan araç (telefon, uygulama, mektup, televizyon).","Mesajı taşıyan şey mesaj değildir; taşıyan araçtır.",5),
+ MC("Mesajı oluşturan ve gönderen kişiye iletişimde ne denir?",["Alıcı","Kanal","Kaynak (gönderici)","Gürültü"],2,"Kaynak, mesajı başlatan kişi ya da birimdir.","Kaynak = gönderici. İletişimi başlatan taraf.","Mesajı kim başlattı?",5),
+ MC("Nurbanu “Evet, hazırladım. Yarın okula getireceğim.” diye cevap yazdı. Bu cevap nedir?",["İlk mesaj","Geri bildirim","Kanal","Gürültü"],1,"Alıcının aldığı mesaja karşı verdiği tepki geri bildirimdir.","Geri bildirim (dönüt): alıcının mesaja karşı kaynağa verdiği tepki.","Cevap, mesajın anlaşıldığını gösterir.",5),
+ MC("Nurbanu cevap yazarken iletişimde roller nasıl değişir?",["Roller hiç değişmez","Nurbanu kaynak, Tuana alıcı olur","Nurbanu kanal olur","Tuana mesaj olur"],1,"Roller kişilere sabit değildir. Mesajı kim gönderiyorsa o kaynak olur.","Roller mesajın yönüne göre değişir.","Yeni mesajı kim gönderdi?",5),
+ MC("Tuana “Onu yarın getir.” yazdı. Nurbanu hangi malzemeden bahsedildiğini anlayamadı. Burada ne olmuştur?",["Gürültü: belirsiz ifade","Kanal bozuldu","Geri bildirim geldi","Mesaj çok uzundu"],0,"Mesajın doğru anlaşılmasını zorlaştıran her şey gürültüdür. Belirsiz ifade de gürültüdür.","Gürültü: iletişimi engelleyen etkenler (kopuk internet, gürültülü ortam, belirsiz ifade).","“Onu” kelimesi neyi anlatıyor? Belli değil.",5),
+ {t:"match",q:"Eşleştirme: Her iletişim bileşenini Tuana ve Nurbanu’nun örneğindeki karşılığıyla eşleştir.",pairs:[["Kaynak (gönderici)", "Tuana, soruyu gönderir"], ["Mesaj", "“Sergi için proje malzemelerini hazırladın mı?”"], ["Kanal", "İnternet üzerinden mesajlaşma uygulaması"], ["Alıcı", "Nurbanu, mesajı okur"], ["Geri bildirim", "“Evet, hazırladım. Yarın getireceğim.”"]],pp:3,w:"Kaynak gönderir, mesaj aktarılır, kanal taşır, alıcı anlamlandırır, geri bildirim yanıttır.",k:"Önce kaynak ve alıcı gibi kişileri, sonra mesaj ve kanalı eşleştir.",c:"Taşıyan araç kanaldır; söylenen şey mesajdır."}]},
+{id:1,ad:"Araç Türleri ve Sınıflama",ic:"🗂️",c:"var(--mint)",ac:"Araçları kişi sayısına ve biçime göre grupla.",tasks:[
+ {t:"bk",q:"Her aracı doğru gruba yerleştir. Mesaj belirli bir kişiye mi özel (kişisel), yoksa çok kişiye mi gidiyor (kitle)?",pp:3,bk:["Kişisel iletişim","Kitle iletişimi"],it:[["Telefon görüşmesi",0],["Özel e-posta",0],["Sesli mesaj",0],["WhatsApp özel mesaj",0],["Canlı televizyon",1],["Gazete",1],["Radyo yayını",1],["Video sitesindeki video",1]],w:"Kişisel: belirli kişiye özel. Kitle: aynı mesaj çok kişiye gider.",k:"Kişisel: mesaj belirli bir kişiye (ya da küçük gruba) özeldir. Kitle: aynı mesaj çok kişiye gider.",c:"Mesaj sana mı özel, herkese mi?"},
+ {t:"bk",q:"Şimdi biçime göre grupla. Mesaj yazıyla mı, sesle mi, yoksa hem görüntü hem sesle mi aktarılıyor?",pp:2,bk:["Yazılı","Sözlü","Görsel-işitsel"],it:[["Mektup",0],["E-posta",0],["Telefon görüşmesi",1],["Radyo",1],["Sesli mesaj",1],["Televizyon",2],["Görüntülü görüşme",2],["Video sitesi",2]],w:"Yazılı: yazıyla. Sözlü: sesle. Görsel-işitsel: görüntü ve ses birlikte.",k:"Yazılı yazıyla, sözlü sesle, görsel-işitsel hem görüntü hem sesle aktarılır.",c:"Görüntü ve ses birlikte varsa görsel-işitsel."},
+ {t:"tf",q:"Doğru mu, yanlış mı? Her cümleyi oku ve karar ver.",it:[["Televizyon yayını kitle iletişimidir.", true, "Doğru. Aynı mesaj çok kişiye ulaşır."], ["Özel bir e-posta kitle iletişimidir.", false, "Yanlış. Özel e-posta belirli kişiye gider; kişisel iletişimdir."], ["Mektup yazılı iletişim biçimidir.", true, "Doğru. Mektup yazıyla aktarılır."], ["Radyo görsel-işitsel iletişimdir.", false, "Yanlış. Radyoda sadece ses vardır; sözlü iletişimdir."], ["Görüntülü görüşme hem görüntü hem ses taşır.", true, "Doğru. Bu yüzden görsel-işitseldir."], ["Gazete kişisel iletişim aracıdır.", false, "Yanlış. Gazete aynı mesajı çok kişiye ulaştırır; kitle iletişimidir."]],pp:3,w:"Kişisel: belirli kişiye. Kitle: çok kişiye. Yazılı, sözlü, görsel-işitsel: biçim.",k:"Mesaj kaç kişiye gidiyor ve nasıl aktarılıyor?",c:"Radyoda görüntü var mı?"}]},
+{id:2,ad:"Senkron mu, Asenkron mu?",ic:"⏱️",c:"var(--coral)",ac:"Karşı tarafın orada olması gerekiyor mu? Tek soruyla çöz.",tasks:[
+ {t:"info",h:"Hatırla: tek ölçüt",x:"Mesaj gönderildiği anda karşı tarafın orada olması gerekiyor mu? EVET ise <b>senkron</b> (eş zamanlı). HAYIR ise <b>asenkron</b> (farklı zamanlı). “A-” olumsuzluk ekidir: a-senkron, aynı zamanda değil demek."},
+ MC("Görkem uyuyor. Tuana hangi araçla ulaşırsa iletişim KURULAMAZ?",["Telefon görüşmesi","E-posta","Sesli mesaj","Mektup"],0,"Telefon görüşmesi senkrondur. Görkem’in o anda orada olması gerekir.","Senkron araçlarda iki taraf aynı anda orada olmalıdır.","Hangisinde Görkem’in uyanık olması şart?",10),
+ MC("Görkem şu an uygun değil. Tuana e-posta gönderdi. Ne olur?",["Mesaj ulaşmaz","Mesaj bekler, Görkem gelince okur","Görkem’in hemen uyanması gerekir","Mesaj kaybolur"],1,"E-posta asenkrondur. Mesaj posta kutusunda bekler.","E-posta: mesaj hemen ulaşır ama karşı tarafın o anda orada olması gerekmez.","Mesaj kutuda bekleyebilir mi?",10),
+ MC("Gönderildiği anda karşı tarafın orada olması gereken iletişim hangisidir?",["Senkron (eş zamanlı)","Asenkron (farklı zamanlı)","Kitle iletişimi","Gürültü"],0,"Karşı taraf orada olmalıysa iletişim senkrondur.","Aynı zamanda = senkron. Farklı zamanda = asenkron.","“A-” eki olumsuzluk getirir.",10),
+ {t:"wa"},
+ {t:"bk",q:"Her aracı yerleştir: senkron, asenkron ya da kullanıma göre ikisi de?",pp:3,bk:["Senkron","Asenkron","Kullanıma göre ikisi de"],it:[["Telefon görüşmesi",0],["Görüntülü görüşme",0],["Canlı radyo yayını",0],["E-posta",1],["Mektup",1],["Sesli mesaj",1],["Kayıtlı video",1],["Forum yazısı",1],["WhatsApp sohbeti",2],["Canlı yayın (izleyici yorumlu)",2]],w:"Karşı tarafın o anda orada olup olmamasına bakarız. WhatsApp ve yorumlu canlı yayın kullanıma göre değişir.",k:"Senkron: aynı anda orada olmak şart. Asenkron: şart değil. Bazı araçlar iki şekilde de kullanılır.",c:"E-posta çok hızlıdır ama karşı tarafın orada olması gerekmez."},
+ MC("E-posta saniyeler içinde ulaşıyor. Bu yüzden senkron mudur?",["Evet, hızlı ulaşıyor","Hayır, karşı tarafın o anda orada olması gerekmez","Evet, çünkü yazılıdır","Her zaman senkron"],1,"Hız ile senkron farklıdır. Ölçüt karşı tarafın orada olması gerekip gerekmediğidir.","Ulaşma hızı ile aynı anda orada olmak farklı şeylerdir.","Ölçüt: karşı taraf orada olmak zorunda mı?",5),
+ MC("WhatsApp ile yazışıyoruz. Bu iletişim hangisidir?",["Her zaman senkron","Her zaman asenkron","Kullanıma göre ikisi de olabilir","Kitle iletişimi"],2,"Aynı anda yazışıyorsanız senkron, biri sonra cevaplıyorsa asenkron olur.","Araca değil kullanıma bak.","İki kişi aynı anda yazışıyor mu?",5),
+ MC("Televizyon yayını için hangisi doğrudur?",["Hep senkron","Hep asenkron","Canlıysa senkron, kayıtsa asenkron","Hiçbiri"],2,"Canlı yayın eş zamanlıdır; kaydı sonradan izlenirse farklı zamanlıdır.","Canlı: o an izlemek gerekir. Kayıt: istediğin zaman izlersin.","Yayını o anda mı izliyorsun?",5)]},
+{id:3,ad:"Hangi Amaç, Hangi Araç?",ic:"🎯",c:"var(--lav)",ac:"Duruma uygun aracı seç ve seçimini değerlendir.",tasks:[
+ {t:"match",q:"Eşleştirme: Her durum için en uygun aracı bul.",pairs:[["Başka şehirdeki büyükannemle görerek konuşmak", "Görüntülü görüşme"], ["Bütün sınıflara aynı duyuruyu yapmak", "Okul duyuru kanalı"], ["Acil durumda anneme hemen ulaşmak", "Telefon görüşmesi"], ["Sürpriz fotoğrafı sadece arkadaşıma göndermek", "Özel mesajlaşma"], ["Proje dosyasını öğretmenime göndermek", "E-posta eki"], ["Aynı anda çok kişiye canlı ses yayını yapmak", "Radyo"]],pp:4,w:"Amaca bakarak seç: görmek, hızlı ulaşmak, çok kişiye duyurmak, dosya göndermek.",k:"Hızlı mı, resmî mi, özel mi, çok kişiye mi?",c:"Önce durumun amacını bul."},
+ MC("Gece geç saatte öğretmenine ödev sorusu sormak istiyorsun.",["Telefon etmek","E-posta","Canlı yayın açmak"],1,"E-posta: öğretmen müsait olunca okur. Gece telefon etmek uygun değildir.","Karşı taraf uygun olmayabilirse asenkron araç seç.","Öğretmen şu an uyuyor olabilir.",6),
+ MC("Okul müdürüne resmî bir etkinlik bilgisi vereceksin.",["Emojili mesaj","E-posta","Sesli mesaj"],1,"Resmî bilgi yazılı, düzenli ve kayıtlı olmalıdır.","Resmî iletişim yazılı ve düzenli olur.","Hangisi resmî görünür?",6),
+ MC("Acil durumda annene hemen ulaşman gerekiyor. E-posta uygun bir seçim midir?",["Uygundur, çünkü resmîdir","Uygun değildir, çünkü annen hemen okumayabilir; telefonla aramak daha uygun","Uygundur, çünkü ücretsizdir"],1,"Acil durumda karşı tarafın hemen ulaşması gerekir; senkron bir araç uygundur.","Acil durumda hızlı ve doğrudan araç seç.","Annen e-postayı ne zaman okur?",6)]},
+{id:4,ad:"E-posta ve Performans Görevi",ic:"✉️",c:"var(--blue)",ac:"E-postanın alanlarını öğren, sonra resmî bir e-posta yaz.",tasks:[
+ {t:"match",q:"Eşleştirme: E-postanın her alanını görevine bağla.",pairs:[["Kime", "Mesajın asıl alıcısı"], ["CC", "Bilgi için görünür kopya"], ["BCC", "Gizli kopya"], ["Konu", "Mesajın kısa başlığı"], ["Ek", "Mesajla giden dosya"]],pp:3,w:"Kime asıl alıcıdır; CC görünür, BCC gizli kopyadır; konu başlıktır; ek dosyadır.",k:"Hangi alanda adres diğer alıcılardan gizlenir?",c:"Dosyayı hangi alan taşır?"},
+ MC("Resmî e-postayı hangi sırayla yazarız?",["Mesaj, selamlama, adres","Selamlama, bilgi (tarih-saat-yer), kapanış, ad soyad","Sadece ad soyad","Emoji ve kısa not"],1,"Resmî e-posta düzenli yazılır: selamlama, bilgi, kapanış ve ad soyad.","Resmî e-posta: Sayın..., bilgi, Saygılarımla, Ad Soyad.","“Sayın” ile başlar, “Saygılarımla” ile biter.",4),
+ MC("60 öğrenciye aynı duyuruyu gönderiyorsun. Adresler birbirini görmesin. Hangi alanı kullanırsın?",["CC","BCC","Konu","Ek"],1,"BCC’deki adresler diğer alıcılara görünmez.","BCC gizli kopyadır.","Hangisi adresleri saklar?",5),
+ MC("CC’ye yazılan adresi diğer alıcılar görür mü?",["Evet, görür","Hayır, görmez","Sadece öğretmen görür","Hiçbir zaman gönderilmez"],0,"CC görünür kopyadır. Herkes herkesin adresini görür.","CC = görünür kopya.","CC ile BCC farkını hatırla.",5),
+ MC("Öğretmene gönderdiğin e-postada sınıf başkanını da bilgilendirmek istiyorsun, adresinin görünmesinde sakınca yok. Nereye yazarsın?",["BCC","CC","Konu","Ek"],1,"Bilgi için görünür kopya CC’dir.","Bilgilendirmek için CC kullanılır.","Gizlemene gerek yoksa hangisi?",5),
+ {t:"mail"}]},
+{id:5,ad:"Netiket ve Hesap Güvenliği",ic:"🛡️",c:"var(--sun)",ac:"Güvenli ve kibar iletişimi koru: netiket, kullanıcı adı, şifre.",tasks:[
+ {t:"tf",q:"Doğru mu, yanlış mı? Netiket ve güvenlik cümleleri.",it:[["Mesajı BÜYÜK HARFLERLE yazmak bağırmak gibi algılanır.", true, "Doğru. Kibar ve okunaklı yazmak netiketin parçasıdır."], ["Tanımadığım birinden gelen ek dosyayı hemen açmalıyım.", false, "Yanlış. Tanımadığın kişinin eki zararlı olabilir. Önce bir yetişkine danış."], ["Şifremi e-postayla göndermem; gerçek bir kurum bile istese.", true, "Doğru. Gerçek kurumlar e-postayla şifre istemez."], ["Çok kişiye giden duyuruda alıcıları BCC’ye koymak adresleri korur.", true, "Doğru. BCC’deki adresler diğer alıcılara görünmez."], ["Arkadaşımın fotoğrafını izin almadan okul grubuna atabilirim.", false, "Yanlış. Başkasının fotoğrafını izinsiz paylaşmayız."], ["Şüpheli bir mesaj gelirse güvendiğim bir yetişkine göstermeliyim.", true, "Doğru. Şüphede dur, kontrol et, danış."]],pp:3,w:"Kibar yaz, şüpheli ek ve bağlantıları açma, şifre paylaşma, izinsiz paylaşma.",k:"Bu davranış hem kibar hem güvenli mi?",c:"Şifre ve kişisel bilgi hiçbir mesajla paylaşılmaz."},
+ MC("Hangisi daha güvenli bir kullanıcı adıdır?",["ayse.yilmaz2013 (ad, soyad, doğum yılı)","mavi.kaplan.42","ayse_6A_Ankara_okulu","ayse05551234567"],1,"Kullanıcı adında tam ad, doğum yılı, okul ve telefon bulunmamalıdır.","Kullanıcı adı kişisel bilgi vermemeli.","Seni tanıtan bilgiler olmasın.",5),
+ MC("Hangisi en güçlü şifredir?",["ayse2013","123456","Mavi-Kaplan!Sergi7","mavikaplan"],2,"Uzun, büyük-küçük harf, rakam ve sembol karışık şifre daha güçlüdür.","Güçlü şifre: uzun, karışık ve tahmin edilmesi zor.","Adın ya da 123456 gibi şeyler tahmin edilir.",5),
+ {t:"pw"}]},
+{id:6,ad:"Sergi Günü: Hikâye",ic:"📖",c:"var(--coral)",ac:"Bütün öğrendiklerinle sergi gününü kurtar: kararların hikâyeyi değiştirir.",end:true,tasks:[
+ {t:"info",h:"Sergi Günü başlıyor!",x:"Bugün büyük gün: okulda bilim ve teknoloji sergisi var. Tuana ve Nurbanu’ya yardım ediyorsun. Önüne altı durum çıkacak. Her durumda iletişim bilgini kullanarak en iyi kararı ver. Doğru karar tam puan, idare eder karar yarım puan getirir. İpucu marketi seninle!"},
+ {t:"sc",who:"👧",ph:"Sergi sabahı · Saat 08.00",x:"Öğretmen sergi saatini 14.00’ten 13.00’e aldı. Tuana bunu bütün sınıfa bugün öğlenden önce duyurmalı. Hangi yol en uygun?",o:[["Sınıfın mesajlaşma grubuna kısa ve açık bir mesaj yazmak", 8, "Herkes uygun olduğu zamanda okur. Tek mesaj herkese ulaşır. Harika seçim!"], ["Sınıftaki 24 kişiyi tek tek telefonla aramak", 4, "Ulaşır ama çok zaman alır. Açmayanlar olur; çünkü telefon senkrondur."], ["Yarın okulda söylemek", 0, "Sergi bugün! Haber çok geç kalır."]],k:"Çok kişiye, hızlı ve herkesin uygun olduğu zamanda ulaşan bir yol.",c:"Herkesin aynı anda orada olmasını gerektirmeyen araç düşün."},
+ {t:"sc",who:"🧕",ph:"Gürültü",x:"Tuana mesajı yazdı: “Onu getirin.” Nurbanu cevap yazdı: “Neyi? Saat kaçta?” Tuana ne yapmalı?",o:[["Mesajı açık yazıp yeniden göndermek: “Sergi 13.00’te. Kartonlarınızı getirin.”", 8, "Belirsiz ifade gürültüdür. Açık mesaj gürültüyü ortadan kaldırır."], ["Nurbanu’yu arayıp sesli açıklamak", 4, "İşe yarar ama bütün sınıf aynı belirsiz mesajı almıştı. Önce mesaj düzeltilmeli."], ["“Anlamadıysan benim suçum değil!” yazmak", 0, "Kırıcı yazmak netiket kuralına aykırıdır ve sorunu çözmez."]],k:"Mesajın neresi belirsizdi?",c:"Gürültü: belirsiz ifade de iletişimi bozar."},
+ {t:"sc",who:"🤒",ph:"Görkem evde",x:"Görkem hasta, evde dinleniyor ve telefonu kapalı. Ona sergi saatinin değiştiğini ve proje dosyasını getirmesi gerektiğini haber vermek lazım. Ne yapmalı?",o:[["Ona e-posta ya da yazılı mesaj bırakmak", 8, "Asenkron araçlarda Görkem uygun olunca okur. Mesaj bekler, kaybolmaz."], ["Önce telefonla aramak, açmazsa mesaj bırakmak", 4, "Mantıklı ama telefon kapalı olduğu için arama boşuna olur."], ["Görkem açana kadar sürekli aramak", 0, "Senkron araç Görkem orada değilken çalışmaz. Üstelik Görkem’i rahatsız edersin."]],k:"Karşı taraf şu an orada olmayabilir.",c:"Senkron mu asenkron mu? Görkem’in orada olması şart mı?"},
+ {t:"sc",who:"✉️",ph:"Velilere duyuru",x:"Öğretmen 40 velinin e-posta adresiyle duyuru e-postası yazdırdı. Tuana e-postayı nasıl hazırlamalı?",o:[["Adresleri BCC’ye koymak, konuya “Bilim ve Teknoloji Sergisi Duyurusu” yazmak, “Sayın Velimiz” ile başlamak", 8, "Adresler gizli kalır, konu açık ve metin resmî. Tam isabet!"], ["Hepsini CC’ye koymak", 4, "Mesaj ulaşır ama herkes birbirinin adresini görür. Kişisel bilgi korunmaz."], ["Konuyu boş bırakıp emojili kısa bir not yazmak", 0, "Konusuz ve resmî olmayan e-posta güven vermez, spam sanılabilir."]],k:"Adresler birbirinden gizlenmeli ve metin resmî olmalı.",c:"Hangi alan adresleri gizler?"},
+ {t:"sc",who:"🚨",ph:"Şüpheli e-posta",x:"Okul adresine bir e-posta geldi: “Tebrikler, sergi ödülü kazandınız! Şifrenizi bu bağlantıya yazın.” Göndericiyi tanımıyorsunuz. Ne yaparsın?",o:[["Bağlantıya tıklamadan öğretmene ya da bir yetişkine göstermek", 8, "Doğru. Şüphede dur, kontrol et, bir yetişkine danış."], ["Mesajı silmek ama kimseye söylememek", 4, "Güvenli ama başkaları da aynı tuzağa düşebilir. Bildirmek daha iyidir."], ["Şifreyi yazmak, belki gerçektir", 0, "Şifre hiçbir mesajla paylaşılmaz. Bu oltalama olabilir."]],k:"Şifre isteyen mesaj güvenilir mi?",c:"Şüpheli mesajda ne yapılır: dur, kontrol et, danış."},
+ {t:"sc",who:"📸",ph:"Sergi sonrası",x:"Sergi harika geçti! Görkem’in projesinin fotoğrafını okul grubuna atmak istiyorsun. Ne yaparsın?",o:[["Önce Görkem’den izin istemek, sonra paylaşmak", 8, "Başkasının fotoğrafını izinle paylaşırız. Saygılı ve güvenli."], ["Sadece Nurbanu’ya göndermek", 4, "Daha az kişiye gider ama yine izin almak gerekir."], ["Hemen herkese paylaşmak", 0, "İzinsiz paylaşım kişisel bilgiye saygısızlıktır."]],k:"Fotoğrafın sahibi ne düşünür?",c:"Başkasının bilgisini izinsiz paylaşmayız."}]}
+];
+var CHECK6=["Kime alanına doğru alıcı yazıldı","Konu satırı kısa ve olayı anlatıyor","Selamlama ve hitap resmî ve uygun","Tarih, saat ve yer bilgisi var","Kapanış ve ad soyad var; emoji ve büyük harf yok","CC / BCC / Ek doğru seçildi"];
+
+/* ---------- ekranlar ---------- */
+function lvTotal(l){var n=0;LV[l].tasks.forEach(function(t){if(t.t==="mc")n+=t.p;else if(t.t==="bk")n+=t.pp*t.it.length;else if(t.t==="mail")n+=52;else if(t.t==="pw")n+=5;else if(t.t==="match")n+=t.pp*t.pairs.length;else if(t.t==="tf")n+=t.pp*t.it.length;else if(t.t==="sc")n+=Math.max.apply(null,t.o.map(function(x){return x[1]}))});return n}
+function app(){return $("#app")}
+function go(page,lv,step){S.page=page;if(lv!==undefined)S.lv=lv;S.step=step||0;TS={};save();render();window.scrollTo(0,0)}
+function render(){stats();if(S.page==="home")rHome();else if(S.page==="task")rTask();else if(S.page==="end")rLvEnd();else if(S.page==="karne")rKarne()}
+function rHome(){
+  var done=Object.keys(S.done).length;
+  app().innerHTML='<div class="hero"><h1>İletişim Merkezi’ne hoş geldin!</h1><p class="lead">Tuana ve Nurbanu sergiye hazırlanıyor. Sen de iletişim teknolojilerini öğren, puan kazan, ipucu al.</p>'+
+  '<p style="margin-top:.8rem"><label for="nm"><b>Adın soyadın</b></label><br><input class="name" id="nm" value="'+esc(S.name)+'" placeholder="Örnek: Ayşe Yılmaz" autocomplete="off"></p></div>'+
+  '<div class="grid" style="margin-bottom:1rem"><div class="card"><h3>⚡ Sinyal Puanı</h3><p>20 puanla başlarsın. İlk denemede doğru: tam puan. İkinci denemede: yarım puan. Arka arkaya 3 doğru: +5 seri puanı. Puanın eksiye düşmez.</p></div>'+
+  '<div class="card"><h3>💡 İpucu Marketi</h3><p>Anlamadığın yerde puanınla ipucu al: <b>Konu kartı 5</b>, <b>İki seçeneği ele 8</b>, <b>Cümle ipucu 10</b>, <b>Soruyu geç 15</b>. Bir soruda en fazla 2 ipucu alabilirsin.</p></div></div>'+
+  '<div class="map">'+LV.map(function(l,i){var d=S.done[i];var nowI=(function(){for(var k=0;k<LV.length;k++)if(!S.done[k])return k;return -1})();return '<button class="lv'+(d?" done":"")+(i===nowI?" now":"")+'" data-lv="'+i+'" style="--c:'+l.c+';--i:'+i+'"><span class="n">'+l.ic+'</span><span><b>Seviye '+(i+1)+': '+l.ad+'</b><small>'+l.ac+'</small></span><span class="st">'+(d?"✓ "+(S.lvPts[i]||0)+" puan":"En çok "+lvTotal(i)+" puan")+'</span></button>'}).join("")+'</div>'+
+  '<div class="row" style="margin-top:1.2rem"><button class="btn pri" id="b-karne" type="button">Karne kartımı göster ('+done+'/'+LV.length+' seviye)</button><button class="btn sm" id="b-reset" type="button">Baştan başla</button></div>';
+  $("#nm").oninput=function(e){S.name=e.target.value;save()};
+  $$("[data-lv]").forEach(function(b){b.onclick=function(){if(!S.name.trim()){toast("Önce adını yaz");$("#nm").focus();return}go("task",+b.dataset.lv,0)}});
+  $("#b-karne").onclick=function(){if(!S.name.trim()){toast("Önce adını yaz");$("#nm").focus();return}go("karne")};
+  var rb=$("#b-reset");rb.onclick=function(){if(!rb.dataset.a){rb.dataset.a=1;rb.textContent="Emin misin? Tekrar bas";setTimeout(function(){delete rb.dataset.a;rb.textContent="Baştan başla"},3000);return}var n=S.name;S=fresh();S.name=n;save();render()};
+}
+function rTask(){
+  var L=LV[S.lv],t=L.tasks[S.step];
+  var head='<div class="crumbrow"><div class="crumb">Seviye '+(S.lv+1)+' · '+esc(L.ad)+' · Adım '+(S.step+1)+'/'+L.tasks.length+'</div><button class="btn sm exit" id="b-exit" type="button">🚪 Seviyeden çık</button></div><div class="prog rkw"><i style="width:'+(S.step/L.tasks.length*100)+'%"></i><span class="rk" style="left:'+(S.step/L.tasks.length*100)+'%"><img src="./assets/images/categories/rocket.png" alt="" onerror="this.replaceWith(document.createTextNode(\'🚀\'))"></span></div><div style="height:1rem"></div>';
+  app().innerHTML=head+'<div id="task"></div>';
+  var host=$("#task");$("#b-exit").onclick=askLeave;
+  if(t.t==="mc")tMC(host,t);else if(t.t==="bk")tBK(host,t);else if(t.t==="info")tInfo(host,t);else if(t.t==="wa")tWA(host);else if(t.t==="mail")tMail(host);else if(t.t==="pw")tPW(host);else if(t.t==="match")tMatch(host,t);else if(t.t==="tf")tTF(host,t);else if(t.t==="sc")tSC(host,t);
+}
+function nextBtn(host,label){var b=document.createElement("button");b.className="btn pri";b.type="button";b.style.marginTop="1rem";b.textContent=label||"Devam →";b.onclick=next;host.appendChild(b);b.focus()}
+function next(){var L=LV[S.lv];if(S.step+1>=L.tasks.length){S.done[S.lv]=true;save();SFX.lvl();go("end",S.lv)}else go("task",S.lv,S.step+1)}
+function rLvEnd(){
+  var L=LV[S.lv],got=S.lvPts[S.lv]||0,max=lvTotal(S.lv);var r=got/max;var stars=r>=.85?3:r>=.6?2:1;
+  app().innerHTML='<div class="hero" style="text-align:center"><div style="font-size:3rem">'+L.ic+'</div><h1>Seviye '+(S.lv+1)+' tamamlandı!</h1><p class="lead">'+esc(L.ad)+'</p><p class="big stars">'+[0,1,2].map(function(i){return '<span style="animation-delay:'+(.3+i*.35)+'s">'+(i<stars?"★":"☆")+'</span>'}).join("")+'</p><p><b>'+got+'</b> puan kazandın (en çok '+max+').</p>'+(L.end?'<div class="endnote">'+(r>=.85?"📖 Sergi mükemmel geçti! Doğru araçları seçtin, mesajlar herkese zamanında ve güvenle ulaştı. Tuana ve Nurbanu seni alkışlıyor.":r>=.55?"📖 Sergi güzel geçti. Bazı kararlar daha iyi olabilirdi ama iletişimi toparladın. Bir dahaki sefere daha da iyisini yaparsın!":"📖 Sergi tamamlandı ama bazı haberler geç ya da yanlış ulaştı. Seviyeden çıkıp baştan oynayarak farklı kararlar deneyebilirsin.")+'</div>':'')+'</div><div class="row"><button class="btn pri" id="b-n" type="button">'+(S.lv<LV.length-1?"Sonraki seviye →":"Karne kartımı gör →")+'</button><button class="btn" id="b-h" type="button">Seviye listesi</button></div>';
+  rain();say(stars===3?"Mükemmel seviye! 🌟":"Seviye tamam!");$("#b-n").onclick=function(){if(S.lv<LV.length-1)go("task",S.lv+1,0);else go("karne")};$("#b-h").onclick=function(){go("home")};
+}
+/* ---- ipucu marketi ---- */
+function market(host,t,opts){
+  var box=document.createElement("div");box.className="mkt";host.appendChild(box);
+  TS.used=TS.used||{};TS.hn=TS.hn||0;
+  function paint(){
+    var canEle=opts.ele&&!TS.used.ele,hn=TS.hn;
+    var defs=[["konu","📖 Konu kartı",HC.konu,true],["ele","✂️ İki seçeneği ele",HC.ele,!!opts.ele],["cumle","💬 Cümle ipucu",HC.cumle,true],["gec","⏭️ Soruyu geç",HC.gec,!!opts.gec]];
+    box.innerHTML='<h3>💡 İpucu Marketi <small style="font-weight:700;color:var(--ink2)">(puanın: '+S.pts+' · bu soruda '+hn+'/2 ipucu)</small></h3><div class="shop">'+defs.filter(function(d){return d[3]}).map(function(d){
+      var used=TS.used[d[0]],cant=S.pts<d[2],lim=d[0]!=="gec"&&hn>=2;
+      return '<button class="btn sm" type="button" data-h="'+d[0]+'"'+((used||cant||lim||TS.done)?" disabled":"")+' title="'+(cant?"Puanın yetmiyor":lim?"Bir soruda en fazla 2 ipucu":"")+'">'+d[1]+'<b>⚡ '+d[2]+'</b></button>'}).join("")+'</div>'+(TS.hints||"");
+    $$("[data-h]",box).forEach(function(b){b.onclick=function(){buy(b.dataset.h)}});
+  }
+  function buy(k){
+    if(S.pts<HC[k]||TS.used[k])return;
+    spend(HC[k]);SFX.buy();TS.used[k]=1;if(k!=="gec"){TS.hn++;S.hints++;stats();save()}
+    if(k==="konu")TS.hints=(TS.hints||"")+'<div class="hbox">📖 '+esc(t.k)+'</div>';
+    if(k==="cumle")TS.hints=(TS.hints||"")+'<div class="hbox">💬 '+esc(t.c)+'</div>';
+    if(k==="ele"){opts.ele();}
+    if(k==="gec"){opts.gec();}
+    paint();
+  }
+  TS.paintMarket=paint;paint();
+}
+function marketOff(){TS.done=true;if(TS.paintMarket)TS.paintMarket()}
+function award(t,lv,full,tries){var p=tries===0?full:Math.floor(full/2);gain(p,lv);return p}
+/* ---- çoktan seçmeli ---- */
+function tMC(host,t){
+  TS.tries=0;TS.wrong={};TS.out={};
+  host.innerHTML='<div class="card"><p class="q">'+esc(t.q)+'</p><div class="opts" id="opts"></div><div id="fb"></div></div>';
+  var card=host.firstChild;
+  function paint(){
+    $("#opts").innerHTML=t.o.map(function(o,i){var c="opt"+(TS.final===i?" ok":"")+(TS.wrong[i]?" no":"")+(TS.out[i]?" out":"");return '<button class="'+c+'" style="--i:'+i+';--oc:'+OC[i%4]+'" data-l="'+"ABCD"[i%4]+'" type="button" data-i="'+i+'"'+((TS.done||TS.wrong[i]||TS.out[i])?" disabled":"")+'>'+esc(o)+'</button>'}).join("");
+    $$("#opts .opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}});
+  }
+  function pick(i){
+    if(TS.done)return;
+    if(i===t.a){var p=award(t,S.lv,t.p,TS.tries);TS.final=i;
+      if(TS.tries===0&&!TS.usedAny){S.streak++;if(S.streak%3===0){gain(5,S.lv);toast("🔥 3’lü seri! +5 puan")}}else{if(TS.tries>0)S.streak=0}
+      stats();save();SFX.ok();var ob=$('#opts .opt.ok')||$('#opts .opt');var rc=(ob||card).getBoundingClientRect();confetti(46,rc.left+rc.width/2,rc.top+rc.height/2);say(pick1(CHEER));if(TS.tries===0&&S.streak>0&&S.streak%3===0){SFX.streak();confetti(70,innerWidth/2,innerHeight/3,9)}finish(true,p)}
+    else{TS.wrong[i]=1;TS.tries++;S.streak=0;stats();SFX.no();say(pick1(TRY));$("#fb").innerHTML='<div class="fb bad">Olmadı. Bir daha dene. İstersen ipucu alabilirsin. İkinci denemede yarım puan kazanırsın.</div>';paint()}
+  }
+  function finish(ok,p){
+    TS.done=true;paint();marketOff();
+    $("#fb").innerHTML='<div class="fb '+(ok?"good":"info")+'">'+(ok?"<b>Doğru!</b> +"+p+" puan. ":"<b>Doğru cevap: "+esc(t.o[t.a])+".</b> ")+esc(t.w)+'</div>';
+    nextBtn(card);
+  }
+  paint();
+  market(card,t,{ele:t.o.length>2?function(){var w=[];t.o.forEach(function(_,i){if(i!==t.a&&!TS.wrong[i])w.push(i)});w=w.sort(function(){return Math.random()-.5}).slice(0,Math.min(2,w.length-(t.o.length>3?0:1)));w.forEach(function(i){TS.out[i]=1});paint()}:null,gec:function(){TS.final=t.a;S.streak=0;stats();finish(false)}});
+  var oldBuy=TS.paintMarket;
+}
+
+/* ---- onay penceresi, çıkış, yeni kullanıcı ---- */
+function modal(title,body,okLabel,cancelLabel,onOk){
+  var prev=document.activeElement,m=document.createElement("div");m.className="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",title);
+  m.innerHTML='<div class="mbox"><h2>'+title+'</h2><p>'+body+'</p><div class="row"><button class="btn" type="button" data-x="0">'+cancelLabel+'</button><button class="btn pri warn" type="button" data-x="1">'+okLabel+'</button></div></div>';
+  document.body.appendChild(m);
+  function close(){document.removeEventListener("keydown",key);m.remove();if(prev&&prev.focus)try{prev.focus()}catch(e){}}
+  function key(e){if(e.key==="Escape")close()}
+  document.addEventListener("keydown",key);
+  $('[data-x="0"]',m).onclick=close;$('[data-x="1"]',m).onclick=function(){close();onOk()};
+  m.onclick=function(e){if(e.target===m)close()};
+  $('[data-x="0"]',m).focus();
+}
+function askLeave(){
+  var lv=S.lv,lost=S.lvPts[lv]||0;
+  modal("Bu seviyeden ayrılıyor musun?",lost>0?"Bu seviyeden ayrılırsan bu seviyede kazandığın <b>"+lost+" puanı kaybedeceksin</b> ve seviyeye baştan başlayacaksın. Aldığın ipuçlarının puanı geri verilmez. Emin misin?":"Bu seviyede henüz puan kazanmadın. Ayrılırsan seviyeye baştan başlayacaksın. Emin misin?","Evet, seviyeden çık","Seviyede kal",function(){leaveLevel(lv)});
+}
+function leaveLevel(lv){
+  var lost=S.lvPts[lv]||0;
+  S.pts=Math.max(0,S.pts-lost);S.earned=Math.max(0,S.earned-lost);delete S.lvPts[lv];delete S.done[lv];S.streak=0;if(lv===4)S.perf=null;
+  save();go("home");toast(lost>0?"Seviyeden çıktın. "+lost+" puan silindi.":"Seviyeden çıktın.");
+}
+function askNew(){
+  modal("Yeni kullanıcı başlasın mı?","Bu bilgisayardaki ad, puanlar, ipuçları ve seviye ilerlemesi silinecek; sayfa ilk haline dönecek. <b>Karne kodunu not ettiysen devam et.</b>","Evet, yeni kullanıcı","Vazgeç",newUser);
+}
+function newUser(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=fresh();TS={};stats();go("home");
+  try{localStorage.removeItem(KEY)}catch(e){}
+  toast("Yeni kullanıcı için her şey sıfırlandı");
+}
+function tMatch(host,t){
+  var n=t.pairs.length;
+  TS.ord=t.pairs.map(function(_,i){return i}).sort(function(){return Math.random()-.5});TS.sel=-1;TS.ok={};TS.tr={};TS.bad=-1;
+  host.innerHTML='<div class="card"><p class="q">'+esc(t.q)+'</p><p class="small" style="color:var(--ink2);font-weight:700">Soldan bir kart seç, sonra sağdaki eşini seç. Doğruysa ikisi birlikte kilitlenir.</p><div class="mt"><div class="mcol" id="ml"></div><div class="mcol" id="mr"></div></div><div id="fb"></div></div>';
+  var card=host.firstChild;
+  function paint(){
+    TS.pn=(TS.pn||0)+1;
+    $("#ml").innerHTML=t.pairs.map(function(p,i){return '<button class="mi'+(TS.pn===1?" in":"")+(TS.sel===i?" sel":"")+(TS.ok[i]?" good":"")+'" style="animation-delay:'+(i*70)+'ms" type="button" data-l="'+i+'"'+(TS.ok[i]||TS.done?" disabled":"")+'>'+esc(p[0])+'</button>'}).join("");
+    $("#mr").innerHTML=TS.ord.map(function(i,k){return '<button class="mi'+(TS.pn===1?" in":"")+(TS.ok[i]?" good":"")+(TS.bad===i?" bad":"")+'" style="animation-delay:'+(k*70+120)+'ms" type="button" data-r="'+i+'"'+(TS.ok[i]||TS.done?" disabled":"")+'>'+esc(t.pairs[i][1])+'</button>'}).join("");
+    $$("[data-l]",card).forEach(function(b){b.onclick=function(){TS.sel=TS.sel===+b.dataset.l?-1:+b.dataset.l;TS.bad=-1;paint()}});
+    $$("[data-r]",card).forEach(function(b){b.onclick=function(){pickR(+b.dataset.r,b)}});
+  }
+  function pickR(r,b){
+    if(TS.done)return;
+    if(TS.sel<0){toast("Önce soldan bir kart seç");return}
+    if(r===TS.sel){
+      var tr=TS.tr[r]||0,p=tr===0?t.pp:Math.floor(t.pp/2);gain(p,S.lv);TS.ok[r]=1;TS.sel=-1;SFX.ok();
+      var rc=b.getBoundingClientRect();confetti(30,rc.left+rc.width/2,rc.top+rc.height/2);say(pick1(CHEER));
+      if(Object.keys(TS.ok).length===n)finish();else paint();
+    }else{
+      TS.tr[TS.sel]=(TS.tr[TS.sel]||0)+1;S.streak=0;stats();save();SFX.no();say(pick1(TRY));TS.bad=r;paint();
+    }
+  }
+  function finish(){TS.done=true;paint();marketOff();$("#fb").innerHTML='<div class="fb good"><b>Hepsini eşleştirdin!</b> '+esc(t.w)+'</div>';nextBtn(card)}
+  paint();
+  market(card,t,{ele:null,gec:function(){S.streak=0;stats();t.pairs.forEach(function(_,i){TS.ok[i]=1});TS.done=true;paint();marketOff();$("#fb").innerHTML='<div class="fb info"><b>Eşleşmeler gösterildi.</b> '+esc(t.w)+'</div>';nextBtn(card)}});
+}
+function tTF(host,t){
+  TS.i=0;
+  host.innerHTML='<div class="card"><p class="small" style="font-weight:800;color:var(--ink2)">Cümle <span id="tn"></span></p><p class="q tfq" id="tq"></p><div class="tfb"><button class="btn tfy" type="button" data-a="1">✓ Doğru</button><button class="btn tfn" type="button" data-a="0">✗ Yanlış</button></div><div id="fb"></div></div>';
+  var card=host.firstChild;
+  function show(){
+    TS.tries=0;TS.stDone=false;TS.used={};TS.hn=0;TS.hints="";
+    $("#tn").textContent=(TS.i+1)+" / "+t.it.length;$("#tq").textContent=t.it[TS.i][0];$("#fb").innerHTML="";
+    $$(".tfb .btn",card).forEach(function(b){b.disabled=false;b.classList.remove("gone")});
+    if(TS.paintMarket)TS.paintMarket();
+  }
+  function after(){
+    var last=TS.i+1>=t.it.length;
+    if(last){TS.done=true;marketOff();nextBtn(card)}
+    else{var b=document.createElement("button");b.className="btn pri";b.type="button";b.style.marginTop="1rem";b.textContent="Sonraki cümle →";b.onclick=function(){TS.i++;show()};$("#fb").appendChild(b);b.focus()}
+  }
+  function answer(a,btn){
+    if(TS.stDone)return;
+    var it=t.it[TS.i],ok=(a===1)===!!it[1];
+    if(ok){
+      var p=TS.tries===0?t.pp:Math.floor(t.pp/2);gain(p,S.lv);TS.stDone=true;
+      if(TS.tries===0&&!Object.keys(TS.used||{}).length){S.streak++;if(S.streak%3===0){gain(5,S.lv);toast("🔥 3’lü seri! +5 puan")}}
+      stats();save();SFX.ok();var rc=btn.getBoundingClientRect();confetti(36,rc.left+rc.width/2,rc.top+rc.height/2);say(pick1(CHEER));
+      $("#fb").innerHTML='<div class="fb good"><b>Doğru!</b> +'+p+' puan. '+esc(it[2])+'</div>';after();
+    }else{
+      TS.tries++;S.streak=0;stats();save();SFX.no();say(pick1(TRY));btn.disabled=true;btn.classList.add("gone");
+      $("#fb").innerHTML='<div class="fb bad">Olmadı. Bir daha düşün. İkinci denemede yarım puan kazanırsın.</div>';
+    }
+  }
+  $$(".tfb .btn",card).forEach(function(b){b.onclick=function(){answer(+b.dataset.a,b)}});
+  show();
+  market(card,t,{ele:null,gec:function(){if(TS.stDone)return;TS.stDone=true;S.streak=0;stats();var it=t.it[TS.i];$("#fb").innerHTML='<div class="fb info"><b>Cevap: '+(it[1]?"Doğru":"Yanlış")+'.</b> '+esc(it[2])+'</div>';$$(".tfb .btn",card).forEach(function(b){b.disabled=true});after()}});
+  TS.paintMarket&&TS.paintMarket();
+}
+function tSC(host,t){
+  TS.ord=t.o.map(function(_,i){return i}).sort(function(){return Math.random()-.5});TS.out={};TS.final=-1;
+  var best=Math.max.apply(null,t.o.map(function(x){return x[1]}));
+  host.innerHTML='<div class="card story"><div class="scn"><span class="sav" aria-hidden="true">'+t.who+'</span><div><div class="scl">'+esc(t.ph)+'</div><p class="q">'+esc(t.x)+'</p></div></div><div class="opts" id="opts"></div><div id="fb"></div></div>';
+  var card=host.firstChild;
+  function paint(){
+    $("#opts").innerHTML=TS.ord.map(function(i,k){var o=t.o[i],c="opt";if(TS.final>=0){if(i===TS.final)c+=o[1]===best?" ok":o[1]>0?" mid":" no"}if(TS.out[i])c+=" out";return '<button class="'+c+'" style="--i:'+k+';--oc:'+OC[k%4]+'" data-l="'+"ABCD"[k%4]+'" type="button" data-i="'+i+'"'+((TS.done||TS.out[i])?" disabled":"")+'>'+esc(o[0])+'</button>'}).join("");
+    $$("#opts .opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}});
+  }
+  function pick(i){
+    if(TS.done)return;
+    var o=t.o[i];TS.final=i;if(o[1]>0)gain(o[1],S.lv);
+    if(o[1]===best&&!Object.keys(TS.used||{}).length){S.streak++;if(S.streak%3===0){gain(5,S.lv);toast("🔥 3’lü seri! +5 puan")}}else S.streak=0;
+    stats();save();if(o[1]===best){SFX.ok();confetti(46,innerWidth/2,innerHeight/2.5);say(pick1(CHEER))}else{SFX.no();say(o[1]>0?"İdare eder, devam!":"Olsun, hikâye sürüyor!")}
+    TS.done=true;paint();marketOff();
+    $("#fb").innerHTML='<div class="fb '+(o[1]===best?"good":o[1]>0?"info":"bad")+'">'+(o[1]>0?"<b>+"+o[1]+" puan.</b> ":"<b>Bu sefer puan yok.</b> ")+esc(o[2])+'</div>';nextBtn(card);
+  }
+  paint();
+  market(card,t,{ele:function(){var w=-1,m=1e9;t.o.forEach(function(x,i){if(i!==TS.final&&!TS.out[i]&&x[1]<m){m=x[1];w=i}});if(w>=0)TS.out[w]=1;paint()},gec:function(){var bi=0;t.o.forEach(function(x,i){if(x[1]===best)bi=i});TS.final=bi;TS.done=true;S.streak=0;stats();paint();marketOff();$("#fb").innerHTML='<div class="fb info"><b>En iyi karar:</b> '+esc(t.o[bi][0])+'. '+esc(t.o[bi][2])+'</div>';nextBtn(card)}});
+}
+/* ---- bilgi kartı ---- */
+function tInfo(host,t){host.innerHTML='<div class="card"><h2>'+esc(t.h)+'</h2><p class="lead" style="color:var(--ink)">'+t.x+'</p></div>';nextBtn(host.firstChild,"Anladım →")}
+/* ---- gruplama (sürükle / dokun) ---- */
+var OC=["#6085E8","#9674D9","#3aa58a","#e0873f"];
+var BKC=["var(--bd)","var(--green)","var(--burg)"];
+function tBK(host,t){
+  TS.place={};TS.sel=-1;TS.checks=0;TS.mark={};
+  host.innerHTML='<div class="card"><p class="q">'+esc(t.q)+'</p><p class="small" style="color:var(--ink2);font-weight:700">Bir karta dokun, sonra gruba dokun. Bilgisayarda sürükleyebilirsin. Doğruysa gruba yerleşir, yanlışsa havuza döner.</p><div class="pool" id="pool"></div><div class="bks" id="bks"></div><div class="row" style="margin-top:.8rem"><button class="btn pri" id="chk" type="button">Kontrol et</button></div><div id="fb"></div></div>';
+  var card=host.firstChild;
+  function paint(){
+    var pool=[];t.it.forEach(function(x,i){if(TS.place[i]===undefined)pool.push(i)});
+    $("#pool").innerHTML=pool.length?pool.map(function(i){return chip(i)}).join(""):'<span class="small" style="color:var(--ink2)">Hepsi yerleşti.</span>';
+    $("#bks").innerHTML=t.bk.map(function(n,b){var c=BKC[b%3];return '<div class="bk" data-b="'+b+'" style="--c:'+c+'"><h3>'+esc(n)+'</h3>'+t.it.map(function(x,i){return TS.place[i]===b?chip(i):""}).join("")+'</div>'}).join("");
+    $$(".chip",card).forEach(function(c){c.onclick=function(e){e.stopPropagation();var i=+c.dataset.i;if(TS.done)return;if(TS.place[i]!==undefined&&TS.mark[i]!=="good"){delete TS.place[i];TS.sel=-1}else if(TS.place[i]===undefined)TS.sel=TS.sel===i?-1:i;paint()};
+      c.ondragstart=function(e){TS.sel=+c.dataset.i;try{e.dataTransfer.setData("text/plain",c.dataset.i)}catch(x){}}});
+    $$(".bk",card).forEach(function(b){b.onclick=function(){if(TS.sel>=0&&!TS.done){TS.place[TS.sel]=+b.dataset.b;delete TS.mark[TS.sel];TS.sel=-1;paint()}};
+      b.ondragover=function(e){e.preventDefault()};b.ondrop=function(e){e.preventDefault();if(TS.sel>=0&&!TS.done){TS.place[TS.sel]=+b.dataset.b;delete TS.mark[TS.sel];TS.sel=-1;paint()}}});
+    $("#chk").disabled=!!TS.done||Object.keys(TS.place).length===0;
+  }
+  function chip(i){var m=TS.mark[i];return '<button class="chip'+(TS.sel===i?" sel":"")+(m?" "+m:"")+'" type="button" draggable="'+(m!=="good")+'" data-i="'+i+'">'+esc(t.it[i][0])+'</button>'}
+  $("#chk").onclick=function(){
+    var good=0,fixed=0,pend=0;
+    t.it.forEach(function(x,i){if(TS.place[i]===undefined){pend++;return}
+      if(TS.mark[i]==="good")return;
+      if(TS.place[i]===x[1]){TS.mark[i]="good";good++;
+        var p=TS.checks===0?t.pp:Math.floor(t.pp/2);gain(p,S.lv);if(TS.checks>0)fixed++}
+      else{TS.mark[i]="bad";delete TS.place[i];}});
+    TS.checks++;
+    var all=t.it.every(function(_,i){return TS.mark[i]==="good"});
+    var left=t.it.filter(function(_,i){return TS.mark[i]!=="good"}).length;
+    if(all){SFX.ok();confetti(70,innerWidth/2,innerHeight/2.5,8);say(pick1(CHEER));finishBK()}
+    else if(TS.checks>=2&&!all){solve();SFX.no();finishBK(true)}
+    else{SFX.no();say(good?"Bir kısmı doğru!":pick1(TRY));$("#fb").innerHTML='<div class="fb bad">'+good+' kart doğru yere yerleşti. Kırmızı kartlar havuza döndü. İkinci denemede doğru yerleştirirsen yarım puan alırsın.</div>';paint()}
+    stats();
+  };
+  function solve(){t.it.forEach(function(x,i){if(TS.mark[i]!=="good"){TS.place[i]=x[1];TS.mark[i]="good"}})}
+  function finishBK(solved){TS.done=true;S.streak=solved?0:S.streak;stats();save();paint();marketOff();$("#fb").innerHTML='<div class="fb '+(solved?"info":"good")+'">'+(solved?"Kalan kartlar doğru yerlerine konuldu. ":"<b>Hepsi doğru!</b> ")+esc(t.w)+'</div>';nextBtn(card)}
+  paint();
+  market(card,t,{ele:function(){var n=0;t.it.forEach(function(x,i){if(n<2&&TS.mark[i]!=="good"){TS.place[i]=x[1];TS.mark[i]="good";n++}});paint();if(t.it.every(function(_,i){return TS.mark[i]==="good"})){finishBK()}},gec:function(){solve();S.streak=0;finishBK(true)}});
+}
+/* ---- whatsapp ---- */
+function tWA(host){
+  var W={on:true,msgs:[],sid:0,sentOn:false,sentOff:false,typing:false},Q=["Yarın saat 10’da kütüphanede buluşalım.","Matematik ödevini yaptın mı?"];
+  host.innerHTML='<div class="card"><h2>WhatsApp laboratuvarı</h2><p class="lead" style="color:var(--ink)">Önce Mert’i <b>çevrimiçi</b> yapıp bir mesaj gönder. Sonra <b>çevrimdışı</b> yapıp bir mesaj daha gönder. Neyin değiştiğini izle.</p><div id="wa"></div></div>';
+  var card=host.firstChild,wa=$("#wa");
+  function tk(m){return m.st===0?"✓":m.st===1?"✓✓":'<span class="blue">✓✓</span>'}
+  function alive(){return document.body.contains(wa)}
+  function paint(){
+    var last=W.msgs.filter(function(m){return m.me}).slice(-1)[0];
+    var v=!last?"Bir mesaj gönder.":last.st>=2?"SENKRON gibi: Mert o anda oradaydı, mesaj hemen okundu ve cevap geldi.":(W.on?"Mesaj ulaştı, Mert’in okumasını bekliyoruz…":"ASENKRON gibi: Mert orada değil. Mesaj bekliyor, Mert görünce okuyacak.");
+    wa.innerHTML='<div class="phone"><div class="ph-h">Mert<span>'+(W.on?"çevrimiçi":"son görülme: dün 22.41")+'</span></div><div class="ph-b">'+W.msgs.map(function(m){return '<div class="bub '+(m.me?"me":"")+'">'+esc(m.t)+(m.me?'<small>'+tk(m)+'</small>':"")+'</div>'}).join("")+(W.typing?'<div class="bub"><i>yazıyor…</i></div>':"")+'</div><div class="ph-f">'+Q.map(function(q,i){return '<button class="btn sm" type="button" data-q="'+i+'">'+esc(q)+'</button>'}).join("")+'</div></div>'+
+    '<div class="row" style="justify-content:center"><button class="btn sm" type="button" data-on="1" style="'+(W.on?"background:var(--sun)":"")+'">Mert çevrimiçi</button><button class="btn sm" type="button" data-on="0" style="'+(!W.on?"background:var(--sun)":"")+'">Mert çevrimdışı</button>'+(!W.on&&last&&last.st<2?'<button class="btn sm pri" id="wb" type="button">Mert 5 dk sonra geldi</button>':"")+'</div><div class="fb info"><b>Sonuç:</b> '+v+'<br><small>Tikler: ✓ gönderildi · ✓✓ ulaştı · <span class="blue">✓✓</span> okundu</small></div>';
+    $$("[data-on]",wa).forEach(function(b){b.onclick=function(){W.on=b.dataset.on==="1";paint()}});
+    $$("[data-q]",wa).forEach(function(b){b.onclick=function(){send(Q[+b.dataset.q])}});
+    var wb=$("#wb",wa);if(wb)wb.onclick=function(){W.on=true;deliver(last)};
+    var pb=$(".ph-b",wa);if(pb)pb.scrollTop=pb.scrollHeight;
+    if(W.sentOn&&W.sentOff&&!TS.waDone){TS.waDone=true;var b=document.createElement("div");b.id="wnext";card.appendChild(b);nextBtn(b,"Gözlemledim, devam →")}
+  }
+  function send(t){var m={t:t,me:true,st:0};W.msgs.push(m);if(W.on)W.sentOn=true;else W.sentOff=true;paint();setTimeout(function(){if(!alive())return;if(W.on)deliver(m);else{m.st=1;paint()}},600)}
+  function deliver(m){m.st=1;paint();setTimeout(function(){if(!alive())return;m.st=2;W.typing=true;paint();setTimeout(function(){if(!alive())return;W.typing=false;W.msgs.push({t:"Tamam, görüşürüz!",me:false});paint()},1200)},700)}
+  paint();
+}
+/* ---- e-posta performans görevi ---- */
+function tMail(host){
+  var E={kime:"",cc:"",bcc:"",konu:"",ek:false,govde:"",ev:""};TS.sent=0;TS.got={};
+  host.innerHTML='<div class="card"><h2>Performans görevi</h2><p class="lead" style="color:var(--ink)">Okulda <b>Tiyatro Günü</b> var. Müdüre resmî bir e-posta yazıp etkinliği duyur. (Bu bir simülasyondur, gerçek e-posta gönderilmez. Gerçek bilgilerini yazma.)</p><div class="grid"><div class="mail"><div class="mh">Yeni ileti</div>'+
+  [["kime","Kime","mudur@okulumuz.k12.tr"],["cc","CC",""],["bcc","BCC",""],["konu","Konu",""]].map(function(f){return '<label class="ef"><span class="fl">'+f[1]+'</span><input data-f="'+f[0]+'" placeholder="'+f[2]+'"></label>'}).join("")+
+  '<div class="ef"><span class="fl">Ek</span><button class="btn sm" type="button" id="ek">Dosya ekle</button></div><textarea class="eb" data-f="govde" placeholder="Mesajını yaz…"></textarea></div>'+
+  '<div class="stack"><div class="card"><b>Kontrol listesi <span id="n">0/6</span></b><ul class="chk" id="cl">'+CHECK6.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div><div class="card"><b>Öz değerlendirme</b><p>Yazdığım e-postayı kontrol listesine göre inceledim:</p><div class="row"><button class="btn sm" type="button" data-ev="1">Evet, inceledim</button><button class="btn sm" type="button" data-ev="0">Emin değilim</button></div></div></div></div><div class="row" style="margin-top:.8rem"><button class="btn pri" id="send" type="button">Gönder</button></div><div id="fb"></div></div>';
+  var card=host.firstChild;
+  function checks(){var g=E.govde,all=E.konu+g;return [/\S+@\S+\.\S+/.test(E.kime),E.konu.trim().length>=5&&E.konu.length<=60&&E.konu!==E.konu.toUpperCase(),/^\s*(sayın|değerli)/i.test(g),/\d/.test(g)&&/(okul|salon|sınıf|laboratuvar|bahçe)/i.test(g),/saygı/i.test(g)&&/[A-ZÇĞİÖŞÜ][a-zçğıöşü]+\s+[A-ZÇĞİÖŞÜ]/.test(g)&&!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(all)&&g!==g.toUpperCase(),!!(E.cc||E.bcc||E.ek)]}
+  function live(){var c=checks();$$("#cl li",card).forEach(function(li,i){li.classList.toggle("ok",c[i])});$("#n",card).textContent=c.filter(Boolean).length+"/6"}
+  $$("[data-f]",card).forEach(function(i){i.oninput=function(){E[i.dataset.f]=i.value;live()}});
+  $("#ek",card).onclick=function(){E.ek=!E.ek;this.textContent=E.ek?"📎 tiyatro_programi.pdf":"Dosya ekle";live()};
+  $$("[data-ev]",card).forEach(function(b){b.onclick=function(){E.ev=b.dataset.ev;$$("[data-ev]",card).forEach(function(x){x.style.background=x===b?"var(--sun)":""})}});
+  $("#send",card).onclick=function(){
+    if(TS.done)return;
+    var c=checks(),pass=c.filter(Boolean).length;
+    if(!E.kime.trim()){toast("Önce Kime alanını doldur");return}
+    var add=0;
+    c.forEach(function(ok,i){if(ok&&!TS.got[i]){TS.got[i]=1;add+=TS.sent===0?7:3}});
+    TS.sent++;gain(add,S.lv);
+    var miss=c.map(function(ok,i){return ok?null:CHECK6[i]}).filter(Boolean);
+    if(pass===6||TS.sent>=3){
+      var bonus=0;if(E.ek)bonus+=3;if(/[.!]\s*$/.test(E.govde.split("\n")[1]||E.govde)&&E.govde.length>=40)bonus+=3;if(E.ev)bonus+=4;gain(bonus,S.lv);
+      S.perf={items:pass,bonus:bonus,sent:TS.sent,hints:TS.hn||0};S.streak=pass===6&&TS.sent===1?S.streak:0;
+      TS.done=true;stats();save();SFX.ok();if(pass===6){confetti(80,innerWidth/2,innerHeight/2.5,9);say("Mükemmel e-posta! ✉️")}marketOff();
+      $("#fb").innerHTML='<div class="fb '+(pass===6?"good":"info")+'"><b>Gönderildi!</b> '+pass+'/6 madde tamam, +'+add+' puan, bonus +'+bonus+'.'+(miss.length?'<br>Eksik kalanlar: '+miss.map(esc).join("; ")+'.':'')+'</div>';
+      nextBtn(card);
+    }else{SFX.no();$("#fb").innerHTML='<div class="fb bad">'+pass+'/6 madde tamam (+'+add+' puan). Eksikleri düzeltip tekrar gönderebilirsin (en fazla 3 gönderim). Yeni tamamlanan madde 3 puan verir.<br>İstersen ipucu al: cümle ipucu eksik maddeyi gösterir.</div>'}
+  };
+  var t={k:"Resmî e-posta: Kime (adres), Konu (kısa başlık), Sayın… ile başla, tarih-saat-yer bilgisi ver, Saygılarımla ve Ad Soyad ile bitir. Emoji ve BÜYÜK HARF kullanma.",get c(){var c=checks(),i=c.indexOf(false);return i<0?"Hepsi tamam görünüyor, göndermeyi dene.":"Eksik madde: "+CHECK6[i]}};
+  market(card,t,{});
+}
+/* ---- şifre ---- */
+function tPW(host){
+  host.innerHTML='<div class="card"><h2>Güçlü şifre kur</h2><p class="lead" style="color:var(--ink)">Aşağıya <b>gerçek şifreni yazma</b>. Sadece deneme için bir şifre uydur. Ölçer en az 4 kriteri sağlayınca puan alırsın.</p><input class="pwin" id="pw" type="text" autocomplete="off" placeholder="Deneme şifresi yaz"><div class="meter"><i id="mt" style="width:0"></i></div><ul class="chk" id="pc"></ul><div id="fb"></div></div>';
+  var card=host.firstChild;
+  var R=[["En az 10 karakter",function(s){return s.length>=10}],["Büyük harf",function(s){return /[A-ZÇĞİÖŞÜ]/.test(s)}],["Küçük harf",function(s){return /[a-zçğıöşü]/.test(s)}],["Rakam",function(s){return /\d/.test(s)}],["Sembol (! - _ . ? …)",function(s){return /[^A-Za-z0-9ÇĞİÖŞÜçğıöşü\s]/.test(s)}],["123456, şifre, 1234 gibi kolay parça yok",function(s){return s.length>0&&!/(123456|1234|şifre|sifre|password|qwerty|abc123)/i.test(s)}]];
+  function live(){var s=$("#pw").value,ok=R.map(function(r){return r[1](s)}),n=ok.filter(Boolean).length;
+    $("#pc").innerHTML=R.map(function(r,i){return '<li class="'+(ok[i]?"ok":"")+'">'+r[0]+'</li>'}).join("");
+    var m=$("#mt");m.style.width=(n/6*100)+"%";m.style.background=n>=5?"var(--green)":n>=3?"var(--sun)":"var(--burg)";
+    if(n>=4&&!TS.done){TS.done=true;gain(5,S.lv);SFX.ok();confetti(60,innerWidth/2,innerHeight/2.5,8);say("Güçlü şifre! 🛡️");$("#fb").innerHTML='<div class="fb good"><b>Güçlü şifre!</b> +5 puan. Gerçek şifreni de böyle kur ve kimseyle paylaşma.</div>';nextBtn(card,"Seviyeyi bitir →")}}
+  $("#pw").oninput=live;live();
+  var b=document.createElement("button");b.className="btn sm";b.type="button";b.textContent="Şimdilik geç";b.style.marginTop=".6rem";b.onclick=next;card.appendChild(b);
+}
+/* ---------- karne ---------- */
+function rKarne(){
+  var done=Object.keys(S.done).length,tot=0;LV.forEach(function(_,i){tot+=lvTotal(i)});
+  var code="IM|"+S.name.trim().replace(/\|/g,"/")+"|K:"+S.earned+"|H:"+S.hints+"|Y:"+S.spent+"|S:"+done+"/"+LV.length+"|L:"+LV.map(function(_,i){return S.lvPts[i]||0}).join(",")+"|E:"+(S.perf?S.perf.items+"/6+"+S.perf.bonus:"-");
+  var date=new Date().toLocaleDateString("tr-TR");
+  app().innerHTML='<div class="karne"><h2>Karne Kartı</h2><p class="lead">'+esc(S.name)+' · '+date+'</p><div class="grid" style="margin:1rem 0"><div><div class="big">'+S.earned+'</div><div>kazanılan puan</div></div><div><div class="big">'+S.hints+'</div><div>kullanılan ipucu</div></div><div><div class="big">'+done+'/'+LV.length+'</div><div>tamamlanan seviye</div></div><div><div class="big">'+S.pts+'</div><div>kalan puan</div></div></div>'+
+  '<table class="tbl"><thead><tr><th>Seviye</th><th>Puan</th><th>Durum</th></tr></thead><tbody>'+LV.map(function(l,i){return '<tr><td>'+l.ic+' '+(i+1)+'. '+esc(l.ad)+'</td><td>'+(S.lvPts[i]||0)+' / '+lvTotal(i)+'</td><td>'+(S.done[i]?"✓ Tamamlandı":"–")+'</td></tr>'}).join("")+'</tbody></table>'+
+  '<p style="margin-top:.8rem"><b>E-posta performans görevi:</b> '+(S.perf?S.perf.items+'/6 madde, bonus '+S.perf.bonus+' puan, '+S.perf.sent+' gönderim':"henüz yapılmadı")+'</p>'+
+  '<p class="small" style="color:var(--ink2)">İpucu kullanmak ceza değildir; nerede destek aldığını gösterir.</p><div class="code" id="code">'+esc(code)+'</div><div class="row" style="margin-top:.8rem"><button class="btn pri" id="cp" type="button">Karne kodunu kopyala</button><button class="btn" id="hm" type="button">Seviye listesi</button></div></div>';
+  rain();$("#hm").onclick=function(){go("home")};
+  $("#cp").onclick=function(){var ok=function(){toast("Kopyalandı")};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(ok,function(){sel()})}else sel();function sel(){var r=document.createRange();r.selectNodeContents($("#code"));var s=getSelection();s.removeAllRanges();s.addRange(r);toast("Kodu seçtim, kopyala")}};
+}
+$("#b-new").onclick=askNew;$("#brand").onclick=function(){go("home")};$("#brand").onkeydown=function(e){if(e.key==="Enter")go("home")};
+$("#b-snd").onclick=function(){SOUND=!SOUND;this.setAttribute("aria-pressed",SOUND);this.textContent=SOUND?"🔊":"🔇"};
+load();if(S.page==="task"&&(S.lv<0||!LV[S.lv]))S.page="home";render();
+})();
+</script>
+</body>
+</html>
